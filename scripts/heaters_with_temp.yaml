@@ -1,0 +1,32 @@
+alias: heaters with temp
+triggers:
+  - trigger: numeric_state
+    entity_id:
+      - sensor.living_room_sonoff_snzb_02dr2_temperature
+    below: 18
+    id: allumer
+  - trigger: numeric_state
+    entity_id:
+      - sensor.living_room_sonoff_snzb_02dr2_temperature
+    above: 19
+    id: eteindre
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: allumer
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.mss315
+            data: {}
+      - conditions:
+          - condition: trigger
+            id:
+              - eteindre
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.mss315
+            data: {}
+mode: single
